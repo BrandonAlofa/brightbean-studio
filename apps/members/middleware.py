@@ -1,6 +1,6 @@
 """RBAC middleware that resolves org role + workspace role on every request."""
 
-from django.core.exceptions import PermissionDenied
+from django.http import Http404
 
 from .models import OrgMembership, WorkspaceMembership
 
@@ -91,7 +91,7 @@ class RBACMiddleware:
             .first()
         )
         if not ws_membership:
-            raise PermissionDenied("You do not have access to this workspace.")
+            raise Http404("You do not have access to this workspace.")
 
         request.workspace = ws_membership.workspace
         request.workspace_membership = ws_membership
