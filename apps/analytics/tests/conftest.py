@@ -34,8 +34,14 @@ def user(db):
 
 
 @pytest.fixture
-def org_member(user, organization):
+def org_member(user, organization, workspace):
     OrgMembership.objects.create(user=user, organization=organization, org_role=OrgMembership.OrgRole.MEMBER)
+    from apps.members.models import WorkspaceMembership
+    WorkspaceMembership.objects.create(
+        user=user,
+        workspace=workspace,
+        workspace_role=WorkspaceMembership.WorkspaceRole.MANAGER,
+    )
     return user
 
 
